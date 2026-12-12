@@ -7,7 +7,11 @@
 // public key, a swapped message/signature pair and a short signature are
 // all rejected.
 //   vanic run test/host_test.vani
-use "../src/lib.vani";
+// src/lib.vani declares the buffer helpers extern "C" (a real consumer
+// supplies them); this test supplies them itself, so it uses the same
+// two files lib.vani does, without the extern declarations.
+use "../vendor/crypto_hash/src/lib.vani";
+use "../src/core.vani";
 
 // heap-pointer shim over static buffers (a real consumer supplies these)
 fn buf_read_byte(buf: mut ref i64, offset: u32) -> u32 { return mmio_read_u8(ref_addr(buf) + (offset as i64)) as u32; }
